@@ -404,28 +404,6 @@ function setupSwatches() {
 }
 
 /**
- * 3D-/AR-Viewer: Sektion nur einblenden (und Vendor-Code nur laden),
- * wenn das GLB-Modell wirklich existiert — sonst bleibt alles unsichtbar.
- */
-function setupViewer3d() {
-  document.querySelectorAll('.viewer3d[data-model]').forEach(async (sec) => {
-    try {
-      const r = await fetch(`/assets/models/${sec.dataset.model}.glb`, { method: 'HEAD' });
-      if (!r.ok) return;
-      if (!customElements.get('model-viewer')) {
-        const s = document.createElement('script');
-        s.type = 'module';
-        s.src = '/assets/vendor/model-viewer.min.js';
-        document.head.append(s);
-      }
-      sec.hidden = false;
-    } catch (e) {
-      /* offline/Fehler → Sektion bleibt verborgen, keine Konsolen-Fehler */
-    }
-  });
-}
-
-/**
  * Timelapse-Hero: Das Standbild ist per CSS der Hintergrund (auch ohne JS).
  * Ohne Reduced-Motion startet das Video stumm in Schleife, mit Reduced-Motion
  * erst nach Klick auf den Knopf. Der Knopf hält die Bewegung jederzeit an (WCAG 2.2.2).
@@ -513,7 +491,6 @@ function init() {
   setupShopFilter();
   setupStickyCta();
   setupSwatches();
-  setupViewer3d();
   setupHeroVideo();
   setupContactPrefill();
 }

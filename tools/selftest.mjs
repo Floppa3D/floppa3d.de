@@ -68,7 +68,7 @@ for (const file of htmlFiles) {
     .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(',').map(c => c.trim().split(/\s+/)[0]).filter(u => u.startsWith('/'))));
   for (const ref of new Set(refs)) {
     if (ref === '/') continue;
-    if (ref.startsWith('/assets/models/') || ref.startsWith('/assets/video/')) continue; // optionale Runtime-Dateien
+    if (ref.startsWith('/assets/video/')) continue; // optionale Runtime-Dateien
     const target = path.join(DIST, decodeURIComponent(ref));
     if (!fs.existsSync(target)) errors.push(`${rel}: toter Verweis ${ref}`);
   }

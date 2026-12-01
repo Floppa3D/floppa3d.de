@@ -95,7 +95,7 @@ Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (
   ffmpeg -ss 4.5 -i quelle.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-timelapse-poster.webp
   ffmpeg -ss 4.5 -i quelle.mp4 -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 78 hero-timelapse-poster-720.webp
   ```
-- 3D-Modelle: siehe `tools/README-3D.md`. Farbbilder: siehe `OFFENE-PUNKTE.md`.
+- 3D-Modelle: derzeit ausgebaut, siehe `tools/README-3D.md`. Farbbilder: siehe `OFFENE-PUNKTE.md`.
 
 ## Wie die Seite live geht
 
