@@ -19,4 +19,4 @@ export const NAV = [
 // Google-Unternehmensprofil über die feste Knowledge-Graph-Kennung (share.google-Links leiten nur weiter).
 export const GOOGLE_PROFIL_URL = 'https://www.google.com/search?kgmid=/g/11zy5234dy';
 // Direktlink zum Bewertungsfenster (g.page/r/…/review). Noch leer: bis dahin führt der Knopf auf /hallo.html zum Profil.
-export const GOOGLE_BEWERTUNG_URL = '';
+export const GOOGLE_BEWERTUNG_URL = 'https://g.page/r/CTAi0v8Zl2KTEBM/review';
