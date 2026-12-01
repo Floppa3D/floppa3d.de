@@ -95,13 +95,18 @@ Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (
   ffmpeg -ss 4.5 -i quelle.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-timelapse-poster.webp
   ffmpeg -ss 4.5 -i quelle.mp4 -frames:v 1 -vf scale=1280:-2 -c:v libwebp -quality 78 hero-timelapse-poster-720.webp
   ```
-- 3D-Modelle: siehe `tools/README-3D.md`. Farbbilder: siehe `OFFENE-PUNKTE.md`.
+- 3D-Modelle: derzeit ausgebaut, siehe `tools/README-3D.md`. Farbbilder: siehe `OFFENE-PUNKTE.md`.
 
 ## Wie die Seite live geht
 
 1. Änderungen auf einem eigenen Branch committen; `npm test` muss grün sein.
 2. Pull Request nach `main` öffnen und zusammenführen.
 3. Cloudflare baut die Seite (`npm run build`) und liefert den Ordner `dist/` aus. So steht es in `wrangler.jsonc`: Projektname `floppa3d-de`, Build-Befehl `npm run build`, Auslieferung von `./dist` ohne automatische Endungen (deshalb enden alle Adressen auf `.html`; die Weiterleitungen ohne Endung stehen in `_redirects`), Fehlerseite `404.html`. Ob und wie Cloudflare mit dem GitHub-Repository verbunden ist, steht nicht im Code.
+
+## QR-Seite und IndexNow
+
+- **QR-Seite:** `/qr` leitet auf `/hallo.html` (Datei `src/pages/hallo.astro`, `noindex`, nicht in der Sitemap). Das ist die Adresse für den QR-Code auf Paketbeilage und Visitenkarte. Die Google-Bewertungs-URL (`g.page/r/…/review`) kommt in `GOOGLE_BEWERTUNG_URL` in `src/data/site.ts`; solange sie leer ist, öffnet der Knopf das Google-Profil. Die Knöpfe „Idee“ und „Problem“ füllen den Betreff im Kontaktformular vor (Liste erlaubter Werte in `setupContactPrefill`, `public/scripts/main.js`).
+- **IndexNow:** Nach einem Deploy mit geänderten Texten `npm run indexnow` ausführen. Das Skript `tools/indexnow.mjs` schickt alle URLs der Live-Sitemap an Bing, DuckDuckGo und Ecosia. Der Schlüssel steht im Dateinamen der `.txt`-Datei in `public/`.
 
 ## Sicherheitsregel für das Theme-Skript
 

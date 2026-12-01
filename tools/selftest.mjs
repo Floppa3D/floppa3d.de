@@ -5,7 +5,8 @@
  *  3. alle internen Links/Bilder/Skripte zeigen auf existierende Dateien
  *  4. keine externen Ressourcen-Loads (src/href auf fremde Domains),
  *     erlaubt: Formspree-Action (Formular-POST), reine Text-Links
- *  5. kein eingebettetes Skript außer JSON-LD und dem Theme-Skript,
+ *  5. url(/…) in allen CSS-Dateien und in <style>/style="" der Seiten zeigt auf existierende Dateien
+ *  6. kein eingebettetes Skript außer JSON-LD und dem Theme-Skript,
  *     dessen sha256 in dist/_headers (CSP) stehen muss
  * Ausführen: node tools/selftest.mjs  (Exit-Code 1 bei Fehlern)
  */
@@ -30,8 +31,24 @@ function collect(dir) {
   }
 }
 collect(DIST);
+const cssFiles = [];
+(function collectCss(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (fs.statSync(p).isDirectory()) collectCss(p);
+    else if (p.endsWith('.css')) cssFiles.push(p);
+  }
+})(DIST);
 
 const errors = [];
+
+// url('/…') bzw. url(/…) mit lokalem Pfad muss in dist/ existieren (data:, http(s):, // bleiben außen vor)
+function pruefeCssUrls(css, quelle) {
+  for (const m of css.matchAll(/url\(\s*(['"]?)(\/(?!\/)[^'")\s]+)\1\s*\)/g)) {
+    const ref = m[2].split(/[?#]/)[0];
+    if (!fs.existsSync(path.join(DIST, decodeURIComponent(ref)))) errors.push(`${quelle}: toter CSS-Verweis url(${ref})`);
+  }
+}
 
 for (const file of htmlFiles) {
   const rel = path.relative(DIST, file).replace(/\\/g, '/');
@@ -48,10 +65,10 @@ for (const file of htmlFiles) {
 
   // 3) interne Verweise prüfen (href/src/srcset/poster, nur lokale Pfade)
   const refs = [...html.matchAll(/(?:href|src|poster)="(\/[^"#?]+)[^"]*"/g)].map(m => m[1])
-    .concat([...html.matchAll(/srcset="(\/[^"\s]+)/g)].map(m => m[1]));
+    .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(',').map(c => c.trim().split(/\s+/)[0]).filter(u => u.startsWith('/'))));
   for (const ref of new Set(refs)) {
     if (ref === '/') continue;
-    if (ref.startsWith('/assets/models/') || ref.startsWith('/assets/video/')) continue; // optionale Runtime-Dateien
+    if (ref.startsWith('/assets/video/')) continue; // optionale Runtime-Dateien
     const target = path.join(DIST, decodeURIComponent(ref));
     if (!fs.existsSync(target)) errors.push(`${rel}: toter Verweis ${ref}`);
   }
@@ -62,7 +79,12 @@ for (const file of htmlFiles) {
     .filter(u => !u.startsWith('https://floppa3d.de'));
   for (const u of extLoads) errors.push(`${rel}: externer Ressourcen-Load ${u}`);
 
-  // 5) eingebettete Skripte: nur JSON-LD und das Theme-Skript (Hash in der CSP)
+  // 5) url(/…) in <style>-Blöcken und style-Attributen
+  const cssImHtml = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1])
+    .concat([...html.matchAll(/\sstyle="([^"]*)"/g)].map(m => m[1]));
+  for (const css of cssImHtml) pruefeCssUrls(css, rel);
+
+  // 6) eingebettete Skripte: nur JSON-LD und das Theme-Skript (Hash in der CSP)
   const rohHtml = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   for (const m of rohHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const [, attrs, body] = m;
@@ -73,9 +95,13 @@ for (const file of htmlFiles) {
   }
 }
 
+for (const file of cssFiles) {
+  pruefeCssUrls(fs.readFileSync(file, 'utf8'), path.relative(DIST, file).replace(/\\/g, '/'));
+}
+
 if (errors.length) {
   console.error(`✗ Selbsttest fehlgeschlagen (${errors.length}):`);
   errors.forEach(e => console.error('  -', e));
   process.exit(1);
 }
-console.log(`✓ Selbsttest OK — ${htmlFiles.length} HTML-Dateien in dist/ geprüft (Links, Platzhalter, externe Loads, eingebettete Skripte).`);
+console.log(`✓ Selbsttest OK — ${htmlFiles.length} HTML- und ${cssFiles.length} CSS-Dateien in dist/ geprüft (Links, CSS-Bilder, Platzhalter, externe Loads, eingebettete Skripte).`);

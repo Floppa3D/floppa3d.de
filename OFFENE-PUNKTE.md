@@ -23,7 +23,8 @@
 - **Schema:** `public/assets/products/<slug>/farbe-<name>.webp` (Name kleingeschrieben, Leerzeichen → `-`, Umlaute ae/oe/ue/ss; z. B. `farbe-sand-beige.webp`)
 - **Danach:** Committen, Pull Request. Beim Build bekommen die Farbfelder automatisch `data-img` (`src/components/ProductColors.astro`) und wechseln das Hauptbild.
 
-## [P6] GLB + USDZ für die Etsy-Produkte (Swirl Tree, Glow House) exportieren (ca. 20 Min/Produkt)
+## [P6] GLB + USDZ für die Etsy-Produkte (Swirl Tree, Glow House) exportieren (ca. 20 Min/Produkt) — zurückgestellt
+- **Stand:** Der 3D-Viewer wurde am 2026-12-01 ausgebaut (keine Modelle, keine Zeit). Zum Wiedereinbau den Commit „3D-Viewer ausgebaut“ zurücknehmen (`git revert`), dann die Dateien ablegen.
 - **Was fehlt:** 3D-Modelle unter `public/assets/models/<slug>.glb` (+ `.usdz` für iOS-AR)
 - **Anleitung:** `tools/README-3D.md` — der Viewer erscheint automatisch (Prüfung im Browser), sobald die Dateien liegen.
 

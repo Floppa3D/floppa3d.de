@@ -28,7 +28,6 @@ const first = product.images && product.images[0];
 // Eigene Vorschaukarte je Produkt (tools/make-product-og.mjs), sonst Standardkarte
 const ogImage = first ? `${SITE_URL}/assets/og/produkt-${product.slug}.jpg` : DEFAULT_OG_IMAGE;
 const absaetze = (product.longDescription || '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-const poster = first ? `/assets/products/${first}`.replace(/\.png$/i, '.webp') : '';
 ---
 <Basis
   title={product.name}
@@ -65,14 +64,6 @@ const poster = first ? `/assets/products/${first}`.replace(/\.png$/i, '.webp') :
       <section class="product__gallery-col" aria-label="Produktbilder">
         <ProductGallery images={product.images} imageAlts={product.imageAlts} name={product.name} slug={product.slug} kiFlags={kiProBild(product)} />
 
-        <!-- 3D-/AR-Viewer: bleibt verborgen, solange kein GLB-Modell existiert -->
-        <section class="viewer3d" data-model={product.slug} hidden>
-          <h2 class="serif">In 3D ansehen</h2>
-          <model-viewer src={`/assets/models/${product.slug}.glb`} ios-src={`/assets/models/${product.slug}.usdz`}
-            ar="" camera-controls="" touch-action="pan-y"
-            poster={poster} style="width:100%; height:420px;"></model-viewer>
-          <p class="viewer3d__hint text-sm text-muted">Tipp: Auf dem Smartphone „AR" tippen und das Stück direkt ins eigene Regal stellen.</p>
-        </section>
       </section>
 
       <!-- Info-Spalte: Kurzfassung, Spezifikationen, Farben, Kauf -->

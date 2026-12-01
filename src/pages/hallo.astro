@@ -1,0 +1,67 @@
+---
+// QR-Seite (Paketbeilage, Visitenkarte): schnell bewerten, Idee oder Problem melden. Nicht indexiert.
+import Basis from '../layouts/Basis.astro';
+import { GOOGLE_BEWERTUNG_URL, GOOGLE_PROFIL_URL } from '../data/site';
+import { etsyShopUrl, safeUrl } from '../lib/etsy';
+
+const googleHref = GOOGLE_BEWERTUNG_URL || GOOGLE_PROFIL_URL;
+const etsyHref = safeUrl(etsyShopUrl);
+const etsyLive = Boolean(etsyShopUrl) && etsyHref !== '#';
+---
+<Basis
+  title={"Schön, dass Sie da sind"}
+  titleTag={"Hallo – Floppa3D"}
+  description={"Bewertung, Idee oder Problem mit Ihrer Bestellung? Hier erreichen Sie Floppa3D direkt."}
+  path="hallo.html"
+  noindex
+>
+<section class="section hallo">
+  <div class="hallo__box">
+    <header class="hallo__kopf">
+      <img class="hallo__mark" src="/assets/logos/mark.svg" alt="" width="63" height="48" aria-hidden="true">
+      <h1 class="hallo__titel serif">Schön, dass Sie da sind.</h1>
+      <p class="hallo__text">Danke, dass Sie bei uns bestellt haben – hier geht’s direkt zu uns.</p>
+    </header>
+
+    <nav class="hallo__liste" aria-label="Was möchten Sie tun?">
+      <a class="hallo__knopf hallo__knopf--haupt" href={googleHref} target="_blank" rel="noopener">
+        <svg class="hallo__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+        <span class="hallo__knopf-text">
+          <span class="hallo__knopf-titel">Bewertung auf Google</span>
+          <span class="hallo__knopf-zeile">Ihre Meinung hilft uns und anderen weiter.</span>
+        </span>
+      </a>
+
+      <a class="hallo__knopf" href="/kontakt.html?betreff=Idee#kontaktformular">
+        <svg class="hallo__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+        <span class="hallo__knopf-text">
+          <span class="hallo__knopf-titel">Idee oder Wunsch</span>
+          <span class="hallo__knopf-zeile">Was sollen wir als Nächstes drucken?</span>
+        </span>
+      </a>
+
+      <a class="hallo__knopf" href="/kontakt.html?betreff=Reklamation#kontaktformular">
+        <svg class="hallo__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8v3.5M12 14.5v.01"/></svg>
+        <span class="hallo__knopf-text">
+          <span class="hallo__knopf-titel">Problem mit einer Bestellung</span>
+          <span class="hallo__knopf-zeile">Etwas kaputt oder nicht wie erwartet? Wir kümmern uns.</span>
+        </span>
+      </a>
+
+      <a class="hallo__knopf" href="/auftragsdruck.html">
+        <svg class="hallo__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+        <span class="hallo__knopf-text">
+          <span class="hallo__knopf-titel">Auftragsdruck anfragen</span>
+          <span class="hallo__knopf-zeile">Ihre Idee, gedruckt – als Einzelstück oder Serie.</span>
+        </span>
+      </a>
+    </nav>
+
+    <ul class="hallo__weitere" aria-label="Weitere Adressen">
+      <li><a class="tap" href="/shop.html">Zum Shop</a></li>
+      <li><a class="tap" href="https://www.instagram.com/floppa3d_ppstudio/" target="_blank" rel="noopener">Instagram</a></li>
+      {etsyLive && <li><a class="tap" href={etsyHref} target="_blank" rel="noopener noreferrer">Etsy-Shop</a></li>}
+    </ul>
+  </div>
+</section>
+</Basis>

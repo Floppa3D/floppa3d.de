@@ -1,5 +1,7 @@
 # 3D-Modelle für den Produkt-Viewer exportieren
 
+> **Zurzeit ausgebaut.** Der 3D-Viewer wurde am 2026-12-01 ausgebaut (keine Modelle, keine Zeit). Zum Wiedereinbau den Commit „3D-Viewer ausgebaut“ zurücknehmen (`git revert`), dann die Dateien ablegen.
+
 Der Viewer auf den Produktseiten blendet sich automatisch ein, sobald unter
 `public/assets/models/<slug>.glb` ein Modell liegt (iOS-AR zusätzlich `<slug>.usdz`).
 Slugs: `swirl-tree`, `glow-house`, `custom-fonts`.

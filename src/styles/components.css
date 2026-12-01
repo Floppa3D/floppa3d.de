@@ -1659,9 +1659,8 @@ html.nav-open {
 }
 
 /* Per-category background images */
-.category-tile--blumen        { background-image: url('/assets/categories/category-blumen.webp'); }
-.category-tile--organisation  { background-image: url('/assets/categories/category-organisation.webp'); }
-.category-tile--deko          { background-image: url('/assets/products/swirl-tree/02.webp'); }
+/* Deko: Hochformat-Foto, die Bäumchen sitzen etwa bei 30–75 % der Höhe */
+.category-tile--deko          { background-image: url('/assets/products/swirl-tree/foto-gruppe-sieben-baeume.webp'); background-position: center 55%; }
 .category-tile--auftragsdruck { background-image: url('/assets/video/hero-timelapse-poster.webp'); background-position: center top; }
 
 .category-tile__image {
@@ -1694,6 +1693,7 @@ html.nav-open {
 }
 
 .category-tile__body {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
   position: absolute;
   inset-block-end: 0;
   inset-inline: 0;
@@ -1715,12 +1715,12 @@ html.nav-open {
   font-size: var(--fs-xl);
 }
 
-.category-tile__label {
+.category-tile .category-tile__label {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.75);
+  color: rgb(255 255 255 / 0.85);
   display: block;
   margin-block-end: var(--space-2);
 }
@@ -1738,9 +1738,10 @@ html.nav-open {
     aspect-ratio: 16 / 7;
   }
 
+  /* Es gibt nur eine kleine Kachel: volle Breite, damit keine halbe Zeile leer bleibt */
   .category-tile--small {
-    grid-column: span 6;
-    aspect-ratio: 1 / 1;
+    grid-column: span 12;
+    aspect-ratio: 16 / 7;
   }
 }
 
@@ -2641,3 +2642,94 @@ html:not(.js) .process-road__node {
 }
 .vergleich__tabelle thead th { color: var(--color-accent); }
 .vergleich__tabelle tbody th { font-weight: 600; white-space: nowrap; }
+
+
+/* =============================================================================
+   QR-SEITE (/hallo.html)
+   ============================================================================= */
+
+.hallo__box {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+  display: grid;
+  gap: var(--space-6);
+}
+
+.hallo__kopf {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+}
+
+.hallo__mark { height: 3rem; width: auto; }
+
+.hallo__titel {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.hallo__text { color: var(--color-fg-muted); margin: 0; }
+
+.hallo__liste {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hallo__knopf {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+}
+
+.hallo__knopf--haupt {
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+  border-color: var(--color-fg);
+}
+
+.hallo__knopf:hover { border-color: var(--color-accent); }
+.hallo__knopf--haupt:hover { background-color: var(--color-accent); border-color: var(--color-accent); }
+
+.hallo__knopf:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.hallo__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.hallo__knopf-text { display: grid; gap: var(--space-1); min-width: 0; }
+.hallo__knopf-titel { font-weight: 600; font-size: var(--fs-md); line-height: 1.2; }
+.hallo__knopf-zeile { font-size: var(--fs-sm); line-height: 1.35; opacity: 0.8; }
+
+.hallo__weitere {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hallo__knopf {
+    transition: transform var(--transition-fast), border-color var(--transition-base), background-color var(--transition-base);
+  }
+  .hallo__knopf:hover { transform: translateY(-2px); }
+}
