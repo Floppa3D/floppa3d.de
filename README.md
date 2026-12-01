@@ -103,6 +103,11 @@ Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (
 2. Pull Request nach `main` öffnen und zusammenführen.
 3. Cloudflare baut die Seite (`npm run build`) und liefert den Ordner `dist/` aus. So steht es in `wrangler.jsonc`: Projektname `floppa3d-de`, Build-Befehl `npm run build`, Auslieferung von `./dist` ohne automatische Endungen (deshalb enden alle Adressen auf `.html`; die Weiterleitungen ohne Endung stehen in `_redirects`), Fehlerseite `404.html`. Ob und wie Cloudflare mit dem GitHub-Repository verbunden ist, steht nicht im Code.
 
+## QR-Seite und IndexNow
+
+- **QR-Seite:** `/qr` leitet auf `/hallo.html` (Datei `src/pages/hallo.astro`, `noindex`, nicht in der Sitemap). Das ist die Adresse für den QR-Code auf Paketbeilage und Visitenkarte. Die Google-Bewertungs-URL (`g.page/r/…/review`) kommt in `GOOGLE_BEWERTUNG_URL` in `src/data/site.ts`; solange sie leer ist, öffnet der Knopf das Google-Profil. Die Knöpfe „Idee“ und „Problem“ füllen den Betreff im Kontaktformular vor (Liste erlaubter Werte in `setupContactPrefill`, `public/scripts/main.js`).
+- **IndexNow:** Nach einem Deploy mit geänderten Texten `npm run indexnow` ausführen. Das Skript `tools/indexnow.mjs` schickt alle URLs der Live-Sitemap an Bing, DuckDuckGo und Ecosia. Der Schlüssel steht im Dateinamen der `.txt`-Datei in `public/`.
+
 ## Sicherheitsregel für das Theme-Skript
 
 Die Seite erlaubt keine eingebetteten Skripte außer einem: dem kleinen Theme-Skript (hell/dunkel) im `<head>` von `src/layouts/Basis.astro`. Es ist in `public/_headers` über einen Hash (`sha256-…`) freigegeben. **Wer dieses Skript ändert, muss den Hash in `public/_headers` anpassen**, sonst läuft es im Browser nicht. `npm test` meldet das und nennt den richtigen Hash. Alle anderen Skripte gehören als Datei nach `public/scripts/`.

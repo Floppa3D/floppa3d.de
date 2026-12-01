@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "astro build && node tools/selftest.mjs",
+    "indexnow": "node tools/indexnow.mjs",
     "logos": "node tools/generate-logos.cjs && node tools/gen-transparent.cjs"
   },
   "author": "Floppa3D GbR",

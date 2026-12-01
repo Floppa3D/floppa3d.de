@@ -491,7 +491,14 @@ function setupHeroVideo() {
 function setupContactPrefill() {
   const subject = document.getElementById('contact-subject');
   if (!subject) return;
-  const betreff = new URLSearchParams(window.location.search).get('betreff');
+  // Nur bekannte Werte übernehmen; Rohtext aus der Adresse kommt nie ins Feld.
+  const BETREFFE = {
+    auftragsdruck: 'Auftragsdruck',
+    idee: 'Idee / Wunsch',
+    reklamation: 'Problem mit einer Bestellung',
+  };
+  const wert = new URLSearchParams(window.location.search).get('betreff');
+  const betreff = wert ? BETREFFE[wert.toLowerCase()] : undefined;
   if (betreff && !subject.value) subject.value = betreff;
 }
 
