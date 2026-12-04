@@ -59,15 +59,15 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
         <form
           class="form"
           id="kontaktformular"
-          action="https://formspree.io/f/xkoyvwnb"
+          action="/api/kontakt"
           method="POST"
           aria-label="Kontaktformular"
           novalidate
         >
-          <!-- Honeypot Spam-Schutz -->
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-          <!-- Betreff für Formspree -->
-          <input type="hidden" name="_subject" value="Floppa3D Kontaktformular">
+          <!-- Honeypot Spam-Schutz: für Menschen unsichtbar, Bots füllen es aus -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+            <input type="text" name="f3d_leer" tabindex="-1" autocomplete="off" aria-label="Bitte leer lassen">
+          </div>
 
           <div class="form__row">
             <div class="form__field">
@@ -76,6 +76,7 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
                 type="text"
                 id="contact-name"
                 name="name"
+                maxlength="100"
                 placeholder="Ihr vollständiger Name"
                 required
                 autocomplete="name"
@@ -88,6 +89,7 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
                 type="email"
                 id="contact-email"
                 name="email"
+                maxlength="254"
                 placeholder="ihre@email.de"
                 required
                 autocomplete="email"
@@ -101,6 +103,7 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
               type="text"
               id="contact-subject"
               name="subject"
+              maxlength="150"
               placeholder="Worum geht es?"
               required
             >
@@ -111,6 +114,7 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
             <textarea
               id="contact-message"
               name="message"
+              maxlength="5000"
               rows="5"
               placeholder="Ihr Anliegen in eigenen Worten …"
               required
@@ -123,7 +127,7 @@ import EtsyShopContact from '../components/EtsyShopContact.astro';
           <div>
             <button type="submit" class="btn btn--primary">Nachricht senden</button>
             <p class="form__hint text-xs">
-              Mit dem Absenden willigen Sie ein, dass Ihre Angaben zur Bearbeitung Ihrer Anfrage gespeichert werden. Mehr in unserer <a href="/datenschutz.html">Datenschutzerklärung</a>.
+              Ihre Angaben verwenden wir nur, um Ihre Anfrage zu beantworten. Mehr dazu in unserer <a href="/datenschutz.html">Datenschutzerklärung</a>.
             </p>
           </div>
 

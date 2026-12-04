@@ -7,3 +7,7 @@ Thumbs.db
 Gesellschaftsvertrag*
 dist/
 .astro/
+
+# lokale Testgeheimnisse für wrangler dev
+.dev.vars
+.dev.vars.*

@@ -4,7 +4,7 @@
  *  2. keine TMG/TTDSG-Reste, kein PLATZHALTER
  *  3. alle internen Links/Bilder/Skripte zeigen auf existierende Dateien
  *  4. keine externen Ressourcen-Loads (src/href auf fremde Domains),
- *     erlaubt: Formspree-Action (Formular-POST), reine Text-Links
+ *     erlaubt: reine Text-Links; das Formular schickt an /api/kontakt (Worker)
  *  5. url(/…) in allen CSS-Dateien und in <style>/style="" der Seiten zeigt auf existierende Dateien
  *  6. kein eingebettetes Skript außer JSON-LD und dem Theme-Skript,
  *     dessen sha256 in dist/_headers (CSP) stehen muss
@@ -60,6 +60,7 @@ for (const file of htmlFiles) {
   if (leftover) errors.push(`${rel}: unersetzte Platzhalter ${[...new Set(leftover)].join(', ')}`);
 
   // 2) Rechts-/Platzhalter-Reste
+  if (/formspree/i.test(html)) errors.push(`${rel}: Formspree-Verweis gefunden`);
   if (/TMG|TTDSG/.test(html)) errors.push(`${rel}: TMG/TTDSG-Rest gefunden`);
   if (/PLATZHALTER/.test(html)) errors.push(`${rel}: PLATZHALTER gefunden`);
 
@@ -68,6 +69,7 @@ for (const file of htmlFiles) {
     .concat([...html.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(',').map(c => c.trim().split(/\s+/)[0]).filter(u => u.startsWith('/'))));
   for (const ref of new Set(refs)) {
     if (ref === '/') continue;
+    if (ref.startsWith('/api/')) continue; // läuft über den Worker, keine Datei
     if (ref.startsWith('/assets/video/')) continue; // optionale Runtime-Dateien
     const target = path.join(DIST, decodeURIComponent(ref));
     if (!fs.existsSync(target)) errors.push(`${rel}: toter Verweis ${ref}`);

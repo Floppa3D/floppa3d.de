@@ -56,7 +56,7 @@ import Basis from '../layouts/Basis.astro';
 
     <h3>Umfang der Verarbeitung</h3>
     <p>
-      floppa3d.de ist eine statische Informationswebsite ohne eigenes Shopsystem, Benutzerkonto-Funktion oder Zahlungsabwicklung. Die Verarbeitung personenbezogener Daten findet in sehr begrenztem Umfang statt: durch serverseitige Protokollierung beim Hosting- und Auslieferungsdienst (Cloudflare) sowie beim Versand von Nachrichten über das Kontaktformular (Formspree).
+      floppa3d.de ist eine Informationswebsite ohne eigenes Shopsystem, Benutzerkonto-Funktion oder Zahlungsabwicklung, aber mit einem Kontaktformular. Die Verarbeitung personenbezogener Daten findet in sehr begrenztem Umfang statt: durch serverseitige Protokollierung beim Hosting- und Auslieferungsdienst (Cloudflare) sowie beim Versand von Nachrichten über das Kontaktformular (Cloudflare und IONOS).
     </p>
 
     <h3>Rechtsgrundlagen</h3>
@@ -133,17 +133,18 @@ import Basis from '../layouts/Basis.astro';
 
     <hr class="section-divider">
 
-    <!-- 7. Kontaktformular / Formspree -->
-    <h2 class="serif">7. Kontaktaufnahme über das Formular</h2>
+    <!-- 7. Kontaktformular -->
+    <h2 class="serif">7. Kontaktformular</h2>
     <p>
-      Das Kontaktformular auf dieser Website wird über den Dienst <strong>Formspree</strong> (Formspree Inc., 2261 Market Street #5008, San Francisco, CA 94114, USA) betrieben.
+      Wenn Sie das Kontaktformular auf dieser Website nutzen, werden Ihre Angaben an unseren Server bei Cloudflare (siehe Abschnitt 4) übertragen. Dort werden sie nicht gespeichert, sondern direkt als E-Mail an unser Postfach weitergeleitet.
     </p>
 
     <h3>Verarbeitete Datenkategorien</h3>
-    <p>Wenn Sie das Kontaktformular nutzen, werden folgende Daten erhoben und verarbeitet:</p>
+    <p>Wenn Sie das Kontaktformular nutzen, werden folgende Daten verarbeitet:</p>
     <ul>
-      <li>Name (soweit angegeben)</li>
+      <li>Name</li>
       <li>E-Mail-Adresse</li>
+      <li>Betreff</li>
       <li>Inhalt Ihrer Nachricht</li>
       <li>Zeitpunkt der Übermittlung</li>
     </ul>
@@ -153,18 +154,19 @@ import Basis from '../layouts/Basis.astro';
       Die Verarbeitung erfolgt zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf den Abschluss oder die Anbahnung eines Vertrags gerichtet ist. In allen übrigen Fällen stützt sich die Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Kundenanfragen).
     </p>
 
-    <h3>Auftragsverarbeitung und Drittlandtransfer</h3>
+    <h3>E-Mail-Postfach und Auftragsverarbeitung</h3>
     <p>
-      Formspree verarbeitet die übermittelten Daten auf Servern in den USA. Die Übermittlung stützt sich auf die Standardvertragsklauseln gemäß Art. 46 Abs. 2 lit. c DSGVO. Mit Formspree besteht ein Auftragsverarbeitungsvertrag (Data Processing Agreement) gemäß Art. 28 DSGVO.
+      Unser E-Mail-Postfach wird bei der <strong>IONOS SE</strong>, Elgendorfer Str. 57, 56410 Montabaur, Deutschland, betrieben. Die Verarbeitung erfolgt in Deutschland bzw. der EU. IONOS ist unser Auftragsverarbeiter; mit IONOS besteht ein Vertrag nach Art. 28 DSGVO. Das Gleiche gilt für E-Mails, die Sie direkt an uns schreiben.
     </p>
+
+    <h3>Schutz vor Missbrauch</h3>
     <p>
-      Datenschutzerklärung von Formspree:
-      <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">formspree.io/legal/privacy-policy</a>
+      Um Missbrauch des Formulars zu verhindern, begrenzt Cloudflare die Zahl der Anfragen pro IP-Adresse für kurze Zeit. Dafür wird die IP-Adresse nur kurzzeitig im Arbeitsspeicher von Cloudflare verarbeitet; wir speichern sie nicht.
     </p>
 
     <h3>Speicherdauer</h3>
     <p>
-      Übermittelte Nachrichten werden bei Formspree gespeichert, bis die Anfrage bearbeitet ist und kein weiterer Klärungsbedarf besteht. Anfragen ohne Vertragsrelevanz werden nach spätestens 3 Monaten gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Sie können jederzeit die Löschung Ihrer übermittelten Daten verlangen (siehe Abschnitt 10).
+      Nachrichten bleiben in unserem Postfach, bis die Anfrage erledigt ist. Betrifft eine Anfrage einen Auftrag oder Kauf, bewahren wir sie auf, solange gesetzliche Aufbewahrungspflichten das verlangen. Sie können jederzeit die Löschung Ihrer übermittelten Daten verlangen (siehe Abschnitt 10).
     </p>
 
     <hr class="section-divider">

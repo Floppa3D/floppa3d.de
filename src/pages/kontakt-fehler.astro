@@ -1,0 +1,22 @@
+---
+// Fehlerseite des Kontaktformulars (noindex, nicht in der Sitemap).
+// Der Grund steht nur im Query (?grund=…); public/scripts/kontakt-fehler.js zeigt dazu einen festen Satz.
+import Basis from '../layouts/Basis.astro';
+---
+<Basis
+  title={'Nachricht nicht gesendet'}
+  description={'Ihre Nachricht konnte nicht übermittelt werden.'}
+  path="kontakt-fehler.html"
+  ogType="website"
+  noindex
+>
+<section class="error-page error-page--centered">
+  <div class="container container--narrow flow">
+    <p class="eyebrow">Kontakt</p>
+    <h1 class="error-page__heading serif">Das hat leider nicht geklappt.</h1>
+    <p class="error-page__body lead">Ihre Nachricht konnte nicht übermittelt werden. <span id="kontakt-fehler-grund"></span></p>
+    <p>Schreiben Sie uns bitte direkt eine E-Mail an <a href="mailto:management@floppa3d.de">management@floppa3d.de</a> oder <a href="/kontakt.html#kontaktformular">versuchen Sie es mit dem Formular noch einmal</a>.</p>
+  </div>
+</section>
+<script src="/scripts/kontakt-fehler.js" defer></script>
+</Basis>
