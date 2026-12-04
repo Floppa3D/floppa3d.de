@@ -20,3 +20,7 @@ export const NAV = [
 export const GOOGLE_PROFIL_URL = 'https://www.google.com/search?kgmid=/g/11zy5234dy';
 // Direktlink zum Bewertungsfenster (g.page/r/…/review). Noch leer: bis dahin führt der Knopf auf /hallo.html zum Profil.
 export const GOOGLE_BEWERTUNG_URL = 'https://g.page/r/CTAi0v8Zl2KTEBM/review';
+
+// Versandkosten inkl. USt, z. B. '4,90 €'. Leer = der Betrag steht nur im Etsy-Angebot;
+// dann wird „zzgl. Versandkosten" als Link dorthin angezeigt. Gesetzt: „zzgl. 4,90 € Versand".
+export const VERSANDKOSTEN = '';

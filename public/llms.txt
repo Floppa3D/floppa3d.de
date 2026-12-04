@@ -12,7 +12,7 @@
 ## Auftragsdruck und Material
 
 - [Auftragsdruck](https://floppa3d.de/auftragsdruck.html): Einzelstücke, Kleinserien und Prototypen aus dem 3D-Drucker
-- [Material und Nachhaltigkeit](https://floppa3d.de/material.html): Eigenschaften und Grenzen von PLA und PETG
+- [Material](https://floppa3d.de/material.html): Eigenschaften und Grenzen von PLA und PETG
 
 ## Über uns und Kontakt
 

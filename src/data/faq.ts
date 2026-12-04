@@ -29,7 +29,7 @@ export const faqSections = [
       },
       {
         "q": "Ist PLA kompostierbar?",
-        "a": "PLA ist biologisch abbaubar – allerdings nur unter industriellen Kompostierbedingungen (hohe Temperatur, spezifische Mikroorganismen). Im Heimkompost oder in der freien Natur zerfällt PLA kaum. Wir empfehlen, Objekte lange zu nutzen statt sie zu entsorgen."
+        "a": "PLA ist biologisch abbaubar – allerdings nur unter industriellen Kompostierbedingungen (hohe Temperatur, spezifische Mikroorganismen). Im Heimkompost oder in der freien Natur zerfällt PLA kaum. Wir empfehlen, Objekte lange zu nutzen statt sie zu entsorgen. In die Biotonne gehört PLA nicht."
       },
       {
         "q": "Wie pflege ich die Stücke?",
