@@ -1,5 +1,6 @@
 ---
 // Sticky Mobile-CTA: Angebot, Etsy-Shop (ohne Einzelangebot) oder "Bald verfügbar".
+import { VERSANDKOSTEN } from '../data/site';
 import { liveEtsyHref, shopEtsyHref, type Product } from '../lib/produkt';
 
 interface Props {
@@ -10,9 +11,14 @@ const { product } = Astro.props;
 const bald = product.baldVerfuegbar === true;
 const href = bald ? null : liveEtsyHref(product);
 const shopHref = bald ? null : shopEtsyHref();
+const versandHref = href ?? shopHref;
 ---
 <div class="sticky-cta" hidden>
-  <span class="sticky-cta__price serif">{product.price} <small class="text-xs text-muted">zzgl. Versand</small></span>
+  <span class="sticky-cta__price serif">{product.price} <small class="text-xs text-muted">{VERSANDKOSTEN
+    ? `zzgl. ${VERSANDKOSTEN} Versand`
+    : versandHref
+      ? <a href={versandHref} target="_blank" rel="noopener">zzgl. Versandkosten</a>
+      : 'zzgl. Versandkosten'}</small></span>
   {bald
     ? <span class="btn btn--primary btn--sm is-coming-soon" aria-disabled="true">Bald verfügbar</span>
     : product.category === 'auftragsdruck' && !(href || shopHref)

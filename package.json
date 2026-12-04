@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "canvas": "^3.2.3",
-    "puppeteer-core": "^25.17.0"
+    "puppeteer-core": "^25.17.0",
+    "wrangler": "^4.171.0"
   }
 }

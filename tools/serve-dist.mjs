@@ -51,6 +51,13 @@ export function starteServer(port = 4242) {
   const NICHT_AUSLIEFERN = new Set(['/_headers', '/_redirects']);
   const server = http.createServer((req, res) => {
     const pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    // Nur Vorschau: das Kontaktformular wird hier nur nachgespielt (303 auf die Dankeseite).
+    // Der echte Versand per SMTP passiert ausschließlich im Worker (worker/index.js).
+    if (req.method === 'POST' && pfad === '/api/kontakt') {
+      req.resume();
+      res.writeHead(303, { Location: '/kontakt-gesendet.html' });
+      return res.end();
+    }
     const regel = weiter.get(pfad);
     let datei = path.join(DIST, pfad);
     const sicher = datei.startsWith(DIST) && !NICHT_AUSLIEFERN.has(pfad);

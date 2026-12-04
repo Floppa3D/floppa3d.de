@@ -1,0 +1,20 @@
+---
+// Bestätigung nach dem Absenden des Kontaktformulars (noindex, nicht in der Sitemap).
+import Basis from '../layouts/Basis.astro';
+---
+<Basis
+  title={'Nachricht gesendet'}
+  description={'Ihre Nachricht an Floppa3D ist angekommen.'}
+  path="kontakt-gesendet.html"
+  ogType="website"
+  noindex
+>
+<section class="error-page error-page--centered">
+  <div class="container container--narrow flow">
+    <p class="eyebrow">Kontakt</p>
+    <h1 class="error-page__heading serif">Vielen Dank für Ihre Nachricht.</h1>
+    <p class="error-page__body lead">Sie ist bei uns angekommen. Wir antworten in der Regel innerhalb von ein bis zwei Werktagen an die E-Mail-Adresse, die Sie angegeben haben.</p>
+    <p><a href="/">Zur Startseite</a> · <a href="/shop.html">Zum Shop</a></p>
+  </div>
+</section>
+</Basis>

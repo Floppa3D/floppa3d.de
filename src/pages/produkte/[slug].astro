@@ -6,9 +6,9 @@ import ProductGallery from '../../components/ProductGallery.astro';
 import ProductColors from '../../components/ProductColors.astro';
 import EtsyCta from '../../components/EtsyCta.astro';
 import StickyCta from '../../components/StickyCta.astro';
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../../data/site';
+import { SITE_URL, DEFAULT_OG_IMAGE, VERSANDKOSTEN } from '../../data/site';
 import { OG_WIDTH, OG_HEIGHT } from '../../data/site';
-import { alleProdukte, kiProBild, relatedProducts, productJsonLd, breadcrumbJsonLd, type Product } from '../../lib/produkt';
+import { alleProdukte, liveEtsyHref, shopEtsyHref, kiProBild, relatedProducts, productJsonLd, breadcrumbJsonLd, type Product } from '../../lib/produkt';
 
 export async function getStaticPaths() {
   const products = await alleProdukte();
@@ -24,6 +24,7 @@ interface Props {
 }
 
 const { product, related } = Astro.props;
+const versandHref = product.baldVerfuegbar === true ? null : (liveEtsyHref(product) ?? shopEtsyHref());
 const first = product.images && product.images[0];
 // Eigene Vorschaukarte je Produkt (tools/make-product-og.mjs), sonst Standardkarte
 const ogImage = first ? `${SITE_URL}/assets/og/produkt-${product.slug}.jpg` : DEFAULT_OG_IMAGE;
@@ -84,7 +85,14 @@ const absaetze = (product.longDescription || '').split(/\n\s*\n/).map((s) => s.t
 
         <section class="product__cta" aria-label="Kauf">
           <p class="product__price serif">{product.price}</p>
-          <p class="legal-note">Preis inkl. der gesetzlichen Umsatzsteuer, zzgl. Versand.</p>
+          <p class="legal-note">
+            Preis inkl. der gesetzlichen Umsatzsteuer,
+            {VERSANDKOSTEN
+              ? <>zzgl. {VERSANDKOSTEN} Versand.</>
+              : versandHref
+                ? <><a href={versandHref} target="_blank" rel="noopener">zzgl. Versandkosten</a> (werden im Etsy-Angebot vor dem Kauf angezeigt).</>
+                : <>zzgl. Versandkosten.</>}
+          </p>
           <EtsyCta product={product} />
         </section>
       </aside>
@@ -97,7 +105,7 @@ const absaetze = (product.longDescription || '').split(/\n\s*\n/).map((s) => s.t
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 6L9 17l-5-5"/>
           </svg>
-          Handgefertigt in Bayern
+          Gedruckt in unserer Werkstatt bei Freising
         </li>
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

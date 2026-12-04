@@ -1,6 +1,6 @@
 # floppa3d.de
 
-Die Website von Floppa3D (3D-Druck-Studio für Deko und Auftragsdruck, Flo und Paul). Eine statische Seite, gebaut mit [Astro](https://astro.build): Aus den Dateien in `src/` entsteht beim Build der fertige Ordner `dist/`. Verkauft wird über Etsy; die Seite ist das Schaufenster.
+Die Website von Floppa3D (3D-Druck-Studio für Deko und Auftragsdruck, Flo und Paul). Eine überwiegend statische Seite (dazu ein kleiner Worker für das Kontaktformular), gebaut mit [Astro](https://astro.build): Aus den Dateien in `src/` entsteht beim Build der fertige Ordner `dist/`. Verkauft wird über Etsy; die Seite ist das Schaufenster.
 
 Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (JSON, Markdown).
 
@@ -102,6 +102,16 @@ Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (
 1. Änderungen auf einem eigenen Branch committen; `npm test` muss grün sein.
 2. Pull Request nach `main` öffnen und zusammenführen.
 3. Cloudflare baut die Seite (`npm run build`) und liefert den Ordner `dist/` aus. So steht es in `wrangler.jsonc`: Projektname `floppa3d-de`, Build-Befehl `npm run build`, Auslieferung von `./dist` ohne automatische Endungen (deshalb enden alle Adressen auf `.html`; die Weiterleitungen ohne Endung stehen in `_redirects`), Fehlerseite `404.html`. Ob und wie Cloudflare mit dem GitHub-Repository verbunden ist, steht nicht im Code.
+
+## Kontaktformular
+
+Das Formular auf `/kontakt.html` schickt per normalem POST an `/api/kontakt`. Dort nimmt der Worker (`worker/index.js`, ohne Abhängigkeiten) die Nachricht an, prüft sie (Herkunft, Größe, Felder, Honeypot `f3d_leer` (bewusst kein Name, den Autofill kennt), Begrenzung 5 pro Minute und IP) und versendet sie per SMTP über das IONOS-Postfach an `management@floppa3d.de`. Danach leitet er mit 303 auf `/kontakt-gesendet.html` oder `/kontakt-fehler.html?grund=…` weiter. Es wird nichts gespeichert und nichts mit Formularinhalten oder IPs geloggt. Nur `/api/*` läuft durch den Worker, alles andere kommt direkt aus den Assets.
+
+**Einmalige Einrichtung (Flo):** Im Cloudflare-Dashboard unter Workers & Pages → `floppa3d-de` → Settings → Variables and Secrets zwei Einträge vom Typ „Secret“ anlegen: `SMTP_USER` = `management@floppa3d.de` und `SMTP_PASS` = Passwort des IONOS-Postfachs. Alternativ per Kommandozeile: `npx wrangler secret put SMTP_USER` und `npx wrangler secret put SMTP_PASS`. Ohne diese Secrets landen Besucher auf der Fehlerseite, die die E-Mail-Adresse nennt. Optionale Variablen: `SMTP_HOST` (Standard `smtp.ionos.de`), `SMTP_PORT` (465), `SMTP_SECURE` (`on`), `KONTAKT_EMPFAENGER`, `ERLAUBTE_ORIGINS` (nur für Tests). Das Rate-Limit-Binding `KONTAKT_LIMIT` steht in `wrangler.jsonc`.
+
+**Auftragsverarbeitung:** Den Auftragsverarbeitungsvertrag (Art. 28 DSGVO) mit IONOS im IONOS-Kundenbereich abschließen; die Datenschutzerklärung (Abschnitt 7) setzt ihn voraus.
+
+**Lokal testen:** SMTP-Testserver ohne TLS starten (z. B. Python `aiosmtpd`), dann `npm run build` und `npx wrangler dev --var SMTP_HOST:127.0.0.1 --var SMTP_PORT:<port> --var SMTP_SECURE:off --var SMTP_USER:test@floppa3d.de --var SMTP_PASS:x --var ERLAUBTE_ORIGINS:http://localhost:8787`, Formular mit `curl -i -H "Origin: http://localhost:8787" --data-urlencode ... http://localhost:8787/api/kontakt` absenden. `node tools/serve-dist.mjs` spielt den Versand nur nach (immer 303 auf die Dankeseite).
 
 ## QR-Seite und IndexNow
 
