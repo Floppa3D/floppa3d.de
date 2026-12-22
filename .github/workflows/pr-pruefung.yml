@@ -1,0 +1,10 @@
+name: PR-Prüfung
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    uses: Floppa3D/pr-pruefung/.github/workflows/pruefen.yml@main
