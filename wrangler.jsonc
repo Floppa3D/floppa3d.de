@@ -3,7 +3,11 @@
   "name": "floppa3d-de",
   "main": "worker/index.js",
   "compatibility_date": "2026-08-20",
-  "build": { "command": "npm run build" },
+  // Baut die Seite und prüft sie danach mit tools/selftest.mjs. Schlägt die Prüfung fehl, geht nichts live.
+  "build": { "command": "npm test" },
+  // Leer, aber nötig: Ohne diesen Abschnitt bricht die Cloudflare-Vorschau für Pull Requests ab.
+  // Die Vorschau hat keine Secrets, das Kontaktformular verschickt dort also nichts.
+  "previews": {},
   "observability": {
     "enabled": true
   },
