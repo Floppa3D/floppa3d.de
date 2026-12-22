@@ -101,7 +101,7 @@ Man muss Astro nicht kennen. Texte und Produkte stehen in normalen Textdateien (
 
 1. Änderungen auf einem eigenen Branch committen; `npm test` muss grün sein.
 2. Pull Request nach `main` öffnen und zusammenführen.
-3. Cloudflare baut die Seite (`npm run build`) und liefert den Ordner `dist/` aus. So steht es in `wrangler.jsonc`: Projektname `floppa3d-de`, Build-Befehl `npm run build`, Auslieferung von `./dist` ohne automatische Endungen (deshalb enden alle Adressen auf `.html`; die Weiterleitungen ohne Endung stehen in `_redirects`), Fehlerseite `404.html`. Ob und wie Cloudflare mit dem GitHub-Repository verbunden ist, steht nicht im Code.
+3. Cloudflare ist mit dem GitHub-Repository verbunden und baut nach jedem Merge auf `main` von selbst: `npm test` baut die Seite und prüft sie, danach geht der Ordner `dist/` live. Schlägt die Prüfung fehl, bleibt die bisherige Version online. So steht es in `wrangler.jsonc`: Projektname `floppa3d-de`, Build-Befehl `npm test`, Auslieferung von `./dist` ohne automatische Endungen (deshalb enden alle Adressen auf `.html`; die Weiterleitungen ohne Endung stehen in `_redirects`), Fehlerseite `404.html`.
 
 ## Kontaktformular
 
